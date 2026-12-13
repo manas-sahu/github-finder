@@ -6,7 +6,7 @@ class Search extends Component {
         text: ''
     }
     onChange = (e) =>{
-        console.log(e.target.value);
+
         this.setState({text: e.target.value});
     }
     onSubmit = (e) =>
@@ -16,7 +16,7 @@ class Search extends Component {
             this.props.setAlert('Please enter something', 'light');
         } else {
             this.props.searchUsers(this.state.text)
-            console.log(this.state.text);            
+
         }
     }
     render() {
