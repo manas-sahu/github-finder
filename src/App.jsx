@@ -28,7 +28,7 @@ class App extends Component {
   //Search users
   searchUsers = async text => {
     this.setState({ loading: true });
-    const res = await Axios.get(`https://api.github.com/search/users?q=${text}`);
+    const res = await Axios.get(`https://api.github.com/search/users?q=${encodeURIComponent(text)}`);
     this.setState({ users: res.data.items, loading: false });
   }
   //Clear entire user data
@@ -46,7 +46,7 @@ class App extends Component {
   getUser = async username =>{
     console.log(`getUser got called`);
     this.setState({loading: true})
-    const res = await Axios.get(`https://api.github.com/users/${username}`);
+    const res = await Axios.get(`https://api.github.com/users/${encodeURIComponent(username)}`);
     this.setState({user: res.data, loading: false})
   }
 
